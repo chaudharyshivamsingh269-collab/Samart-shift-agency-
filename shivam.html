@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f8fb">
+<meta name="description" content="Smart Shift Agency — digital advertising, creative design and websites that help businesses grow.">
+<title>SSA — Smart Shift Agency | Digital Advertising & Creative Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#f7f8fb;
+  --white:#fff;
+  --ink:#111827;
+  --muted:#667085;
+  --blue:#2457e6;
+  --blue-dark:#173db5;
+  --blue-soft:#eaf0ff;
+  --line:#e5e9f2;
+  --lime:#d7f36a;
+  --coral:#ff765e;
+  --shadow:0 18px 55px rgba(24,43,91,.09);
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+body,button,a{ -webkit-tap-highlight-color:transparent }
+::selection{background:#cbd8ff;color:#10245f}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+img{display:block;max-width:100%}
+.container{width:min(1180px,calc(100% - 48px));margin:auto}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.kicker:before{content:"";width:25px;height:2px;background:var(--blue);display:block}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
+.section-head h2{font:800 clamp(34px,4.4vw,54px)/1.04 "Manrope",sans-serif;letter-spacing:-2.5px;margin-top:13px}
+.section-head h2 em{font-style:normal;color:var(--blue)}
+.section-head>p{max-width:360px;color:var(--muted);font-size:14px;line-height:1.8}
+
+/* subtle page texture */
+.page-grain{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E")}
+
+/* intro */
+.preloader{position:fixed;inset:0;background:#f7f8fb;z-index:2000;display:grid;place-items:center;transition:opacity .65s ease,visibility .65s ease}
+.preloader.done{opacity:0;visibility:hidden}
+.preload-inner{width:190px}
+.preload-brand{font:800 30px "Manrope";letter-spacing:-2px}
+.preload-brand span{color:var(--blue)}
+.preload-track{height:3px;background:#e2e7f1;border-radius:10px;margin-top:18px;overflow:hidden}
+.preload-track i{display:block;width:100%;height:100%;background:var(--blue);transform:scaleX(0);transform-origin:left;animation:loadline 1.25s ease forwards}
+@keyframes loadline{to{transform:scaleX(1)}}
+
+/* nav */
+header{height:78px;position:fixed;inset:0 0 auto;z-index:1000;background:rgba(247,248,251,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(220,226,238,.8)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{font:800 27px "Manrope";letter-spacing:-1.8px}
+.brand span{color:var(--blue)}
+.brand small{display:block;font:600 8px "DM Sans";letter-spacing:2px;color:#7c8494;margin-top:-4px}
+.nav-links{display:flex;align-items:center;gap:31px}
+.nav-links a{font-size:12px;font-weight:700;color:#596274;transition:color .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--blue)}
+.nav-links .nav-cta{background:var(--blue);color:white;padding:12px 19px;border-radius:8px;box-shadow:0 7px 18px rgba(36,87,230,.18)}
+.nav-links .nav-cta:hover{background:var(--blue-dark);color:white;transform:translateY(-2px)}
+.menu-toggle{display:none;border:1px solid var(--line);background:white;border-radius:9px;width:42px;height:42px;font-size:21px;color:var(--ink)}
+
+/* hero */
+.hero{padding:150px 0 78px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;right:-230px;top:10px;background:radial-gradient(circle,rgba(75,119,255,.13),transparent 68%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:45px;align-items:center;position:relative}
+.hero-copy{position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #dbe4ff;border-radius:30px;background:#fff;color:#3c4c72;font-size:11px;font-weight:700;box-shadow:0 5px 18px rgba(35,67,140,.04);margin-bottom:25px}
+.live-dot{width:7px;height:7px;background:#24b47e;border-radius:50%;box-shadow:0 0 0 4px rgba(36,180,126,.12);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(36,180,126,0)}}
+.hero h1{font:800 clamp(48px,6.1vw,78px)/.99 "Manrope";letter-spacing:-5px;max-width:650px}
+.hero h1 .blue{color:var(--blue)}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:1.5px #1c2a49}
+.hero-desc{max-width:480px;color:#697386;font-size:15px;line-height:1.85;margin-top:23px}
+.hero-actions{display:flex;gap:13px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:14px 18px;border-radius:8px;font-size:12px;font-weight:800;transition:transform .25s,box-shadow .25s,background .25s}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 9px 22px rgba(36,87,230,.2)}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-3px);box-shadow:0 14px 28px rgba(36,87,230,.24)}
+.btn-light{background:#fff;border:1px solid var(--line);color:#27324a}
+.btn-light:hover{border-color:#b8c8ff;transform:translateY(-3px)}
+.arrow{font-size:20px;font-weight:900;line-height:12px;transition:transform .25s}
+.btn:hover .arrow{transform:translate(3px,-3px)}
+.platforms{display:flex;align-items:center;gap:18px;margin-top:34px;flex-wrap:wrap}
+.platform{display:flex;align-items:center;gap:7px;color:#475166;font-size:11px;font-weight:700}
+.platform b{width:23px;height:23px;border-radius:7px;background:#edf2ff;color:var(--blue);display:grid;place-items:center;font-size:12px}
+.platform-sep{height:18px;width:1px;background:#dce1eb}
+
+/* hero campaign visual - one clear advertising concept */
+.campaign-scene{min-height:455px;position:relative;display:flex;align-items:center;justify-content:center}
+.scene-glow{position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,rgba(63,110,255,.18),rgba(63,110,255,0) 70%);filter:blur(8px)}
+.ad-panel{position:relative;width:min(100%,510px);background:#fff;border:1px solid #e2e8f5;border-radius:18px;box-shadow:0 28px 75px rgba(24,45,100,.16);overflow:hidden;transform:rotate(-2deg);animation:panelFloat 6s ease-in-out infinite}
+@keyframes panelFloat{50%{transform:rotate(-1deg) translateY(-10px)}}
+.panel-top{height:48px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #edf0f6}
+.panel-dots{display:flex;gap:5px}.panel-dots i{width:7px;height:7px;border-radius:50%;background:#d5dbe7}
+.panel-name{font-size:10px;font-weight:800;color:#536078}
+.panel-status{font-size:9px;color:#159b6b;background:#e9f8f1;padding:5px 8px;border-radius:20px;font-weight:800}
+.panel-body{padding:22px}
+.panel-label{font-size:10px;font-weight:800;color:#6c7890;letter-spacing:1px;text-transform:uppercase}
+.panel-title{font:800 25px "Manrope";letter-spacing:-1px;margin-top:7px}
+.panel-title span{color:var(--blue)}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}
+.metric{background:#f7f9fd;border:1px solid #edf0f6;border-radius:10px;padding:12px}
+.metric small{display:block;color:#7d8799;font-size:9px;font-weight:700}
+.metric strong{display:block;font:800 21px "Manrope";margin-top:5px;letter-spacing:-1px}
+.metric em{font-style:normal;color:#159b6b;font-size:9px;font-weight:800}
+.chart-wrap{height:150px;margin-top:16px;background:linear-gradient(180deg,#f7f9ff,#fff);border:1px solid #edf0f6;border-radius:11px;position:relative;overflow:hidden;padding:12px}
+.chart-label{font-size:9px;color:#8a93a3;font-weight:700}
+.chart{position:absolute;inset:30px 10px 8px;width:calc(100% - 20px);height:calc(100% - 38px)}
+.chart-grid line{stroke:#e8edf6;stroke-width:1;stroke-dasharray:3 5}
+.chart-line{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500;animation:draw 2.3s 1s ease forwards}
+.chart-area{fill:url(#chartFill);opacity:.65}
+@keyframes draw{to{stroke-dashoffset:0}}
+.chart-point{fill:#fff;stroke:var(--blue);stroke-width:3}
+.floating-result{position:absolute;right:-14px;top:43px;background:#fff;border:1px solid #e5eaf4;border-radius:12px;padding:13px 16px;box-shadow:0 14px 35px rgba(20,42,94,.13);animation:floatTag 4s ease-in-out infinite}
+.floating-result small{display:block;color:#7b8495;font-size:9px;font-weight:700}
+.floating-result strong{font:800 22px "Manrope";color:#159b6b}
+.floating-result span{font-size:9px;color:#159b6b;font-weight:700}
+@keyframes floatTag{50%{transform:translateY(-9px)}}
+.scene-note{position:absolute;bottom:16px;left:0;background:#17233f;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 12px 30px rgba(15,35,80,.17);font-size:10px;font-weight:700;transform:rotate(2deg)}
+.scene-note b{color:var(--lime)}
+
+/* thin ticker */
+.ticker{background:#17233f;color:white;overflow:hidden;padding:15px 0}
+.ticker-track{display:flex;width:max-content;gap:35px;align-items:center;animation:marquee 32s linear infinite}
+.ticker span{font:800 11px "Manrope";letter-spacing:1.8px;white-space:nowrap}
+.ticker i{font-style:normal;color:var(--lime);font-size:15px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* services */
+.services{padding:100px 0 105px;background:#fff}
+.services .section-head{margin-bottom:37px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.service-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:23px 22px 20px;min-height:220px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.service-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent,var(--blue));transform:scaleY(0);transform-origin:bottom;transition:transform .3s}
+.service-card:hover{transform:translateY(-6px);border-color:#cbd7f6;box-shadow:0 18px 38px rgba(30,55,110,.08)}
+.service-card:hover:before{transform:scaleY(1)}
+.service-top{display:flex;justify-content:space-between;align-items:center}
+.service-icon{width:42px;height:42px;border-radius:11px;background:var(--icon-bg,#edf2ff);color:var(--accent,var(--blue));display:grid;place-items:center;font-size:20px}
+.service-no{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#a3aaba}
+.service-card h3{font:800 18px "Manrope";letter-spacing:-.5px;margin-top:22px}
+.service-card p{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px;max-width:300px}
+.service-foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.service-foot small{font-size:9px;letter-spacing:1.2px;font-weight:800;text-transform:uppercase;color:var(--accent,var(--blue))}
+.round-arrow{width:34px;height:34px;border:1px solid #dce4f6;border-radius:50%;display:grid;place-items:center;color:var(--blue);font-size:21px;font-weight:900;transition:.3s}
+.service-card:hover .round-arrow{background:var(--blue);color:#fff;border-color:var(--blue);transform:rotate(-45deg)}
+
+/* focus strip */
+.focus{padding:72px 0;background:#f0f4ff}
+.focus-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:center}
+.focus h2{font:800 clamp(32px,4vw,48px)/1.06 "Manrope";letter-spacing:-2px;margin-top:13px}
+.focus h2 span{color:var(--blue)}
+.focus p{font-size:13px;line-height:1.85;color:#66718a;margin-top:17px;max-width:420px}
+.focus-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.focus-item{background:rgba(255,255,255,.78);border:1px solid #e0e7f7;border-radius:11px;padding:17px;display:flex;gap:12px;align-items:flex-start}
+.focus-check{width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#e4edff;color:var(--blue);display:grid;place-items:center;font-size:13px;font-weight:900}
+.focus-item strong{display:block;font-size:12px}
+.focus-item small{display:block;color:#7a8498;font-size:10px;line-height:1.5;margin-top:4px}
+
+/* work */
+.work{padding:100px 0}
+.work-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr;gap:15px}
+.work-card{height:300px;position:relative;border-radius:14px;overflow:hidden;background:#e9edf5;border:1px solid #e2e7f0}
+.work-card img{width:100%;height:100%;object-fit:cover;transition:transform .65s}
+.work-card:hover img{transform:scale(1.06)}
+.work-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(12,20,39,.8))}
+.work-caption{position:absolute;z-index:2;bottom:18px;left:18px;color:white}
+.work-caption small{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#d7f36a;text-transform:uppercase}
+.work-caption h3{font:800 18px "Manrope";margin-top:5px}
+
+/* about */
+.about{background:#fff;padding:88px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.about-photo{height:390px;position:relative;border-radius:15px;overflow:hidden;background:#dce5f8}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.photo-label{position:absolute;bottom:17px;left:17px;background:#fff;border:1px solid rgba(255,255,255,.6);padding:11px 14px;border-radius:9px;font-size:10px;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.1)}
+.photo-label span{color:var(--blue)}
+.about-copy h2{font:800 clamp(34px,4vw,50px)/1.04 "Manrope";letter-spacing:-2px;margin-top:13px}
+.about-copy h2 span{color:var(--blue)}
+.about-copy>p{color:var(--muted);font-size:13px;line-height:1.9;margin:18px 0 23px}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.about-point{padding:13px;border:1px solid var(--line);border-radius:9px;font-size:11px;font-weight:700;color:#39445b;background:#fcfdff}
+.about-point b{color:var(--blue);margin-right:7px}
+
+/* CTA */
+.cta-wrap{padding:75px 0}
+.cta{position:relative;overflow:hidden;background:#1b3fbd;color:#fff;border-radius:17px;padding:53px 55px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.cta:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:13%;top:-220px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025)}
+.cta-copy{position:relative;z-index:1}
+.cta .kicker{color:#d7f36a}
+.cta .kicker:before{background:#d7f36a}
+.cta h2{font:800 clamp(30px,4vw,47px)/1.08 "Manrope";letter-spacing:-1.8px;margin-top:13px}
+.cta p{font-size:12px;color:#dce5ff;margin-top:11px}
+.cta .btn{position:relative;z-index:2;background:#fff;color:#193baf;white-space:nowrap}
+.cta .btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,.16)}
+
+/* footer */
+footer{background:#fff;border-top:1px solid var(--line);padding:34px 0 22px}
+.footer-top{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-bottom:25px}
+.footer-brand{font:800 25px "Manrope";letter-spacing:-1.5px}
+.footer-brand span{color:var(--blue)}
+.footer-tag{font-size:11px;color:#778196;max-width:330px;line-height:1.7}
+.footer-social{display:flex;gap:8px}
+.footer-social a{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:11px;font-weight:800;color:#59657a;transition:.25s}
+.footer-social a:hover{background:var(--blue);border-color:var(--blue);color:white}
+.footer-bottom{border-top:1px solid var(--line);padding-top:17px;display:flex;justify-content:space-between;gap:15px;color:#8991a0;font-size:10px}
+
+/* reveal and scroll progress */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.service-card:nth-child(2),.work-card:nth-child(2){transition-delay:.07s}
+.service-card:nth-child(3),.work-card:nth-child(3){transition-delay:.13s}
+.service-card:nth-child(5){transition-delay:.07s}
+.progress-line{position:fixed;top:0;left:0;height:3px;width:0;background:var(--blue);z-index:1500}
+.to-top{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border:0;border-radius:50%;background:var(--blue);color:#fff;font-size:20px;box-shadow:0 8px 22px rgba(36,87,230,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s;z-index:900;cursor:pointer}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+
+/* responsive */
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;gap:25px}
+ .hero-copy{max-width:720px}
+ .campaign-scene{min-height:410px;max-width:650px;width:100%;margin:auto}
+ .service-grid{grid-template-columns:repeat(2,1fr)}
+ .focus-grid{gap:30px}
+ .work-grid{grid-template-columns:1fr 1fr}
+ .work-card:first-child{grid-column:span 2}
+ .about-grid{gap:35px}
+}
+@media(max-width:620px){
+ .container{width:min(100% - 34px,520px)}
+ header{height:68px}
+ .brand{font-size:24px}
+ .menu-toggle{display:block}
+ .nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:20px 22px 24px;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line);box-shadow:0 18px 25px rgba(20,35,75,.08);flex-direction:column;align-items:stretch;gap:0}
+ .nav-links.open{display:flex}
+ .nav-links a{padding:13px 3px;border-bottom:1px solid #f0f2f7}
+ .nav-links .nav-cta{margin-top:12px;text-align:center;border:0;padding:13px}
+ .hero{padding:119px 0 48px}
+ .hero h1{font-size:clamp(43px,12vw,62px);letter-spacing:-3.5px}
+ .hero-desc{font-size:13px;margin-top:17px}
+ .hero-actions{margin-top:22px}
+ .btn{padding:13px 15px}
+ .platforms{gap:11px;margin-top:25px}
+ .platform{font-size:10px}
+ .campaign-scene{min-height:330px;margin-top:8px}
+ .ad-panel{width:94%;border-radius:13px}
+ .panel-top{height:39px;padding:0 12px}
+ .panel-body{padding:15px}
+ .panel-title{font-size:19px}
+ .metric{padding:8px}
+ .metric strong{font-size:17px}
+ .chart-wrap{height:115px}
+ .floating-result{right:-2px;top:17px;padding:9px 11px}
+ .floating-result strong{font-size:18px}
+ .scene-note{bottom:0;left:4px}
+ .ticker{padding:13px 0}
+ .ticker-track{gap:23px}
+ .ticker span{font-size:9px}
+ .services,.work{padding:70px 0}
+ .section-head{display:block;margin-bottom:25px}
+ .section-head h2{font-size:38px;letter-spacing:-1.8px}
+ .section-head>p{margin-top:14px;font-size:12px}
+ .service-grid{grid-template-columns:1fr;gap:11px}
+ .service-card{min-height:0;padding:19px}
+ .service-card h3{margin-top:15px;font-size:17px}
+ .service-card p{max-width:100%}
+ .service-foot{margin-top:13px}
+ .focus{padding:58px 0}
+ .focus-grid{grid-template-columns:1fr;gap:23px}
+ .focus h2{font-size:36px}
+ .focus-list{gap:9px}
+ .focus-item{padding:12px;gap:8px}
+ .focus-item strong{font-size:10px}
+ .focus-item small{font-size:9px}
+ .work-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .work-card{height:205px}
+ .work-card:first-child{grid-column:span 2;height:235px}
+ .work-caption{left:12px;bottom:12px}
+ .work-caption h3{font-size:14px}
+ .about{padding:65px 0}
+ .about-grid{grid-template-columns:1fr;gap:27px}
+ .about-photo{height:270px}
+ .about-copy h2{font-size:38px}
+ .about-points{gap:8px}
+ .about-point{font-size:10px;padding:11px}
+ .cta-wrap{padding:55px 0}
+ .cta{padding:32px 24px;display:block}
+ .cta h2{font-size:34px}
+ .cta .btn{margin-top:22px}
+ .footer-top{align-items:flex-start;flex-direction:column}
+ .footer-bottom{flex-direction:column;line-height:1.6}
+ .to-top{right:14px;bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress-line" id="progressLine"></div>
+<div class="page-grain"></div>
+<div class="preloader" id="preloader"><div class="preload-inner"><div class="preload-brand">SSA<span>.</span></div><div class="preload-track"><i></i></div></div></div>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="brand">SSA<span>.</span><small>SMART SHIFT AGENCY</small></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a class="active" href="#home">Home</a>
+   <a href="#services">Services</a>
+   <a href="#work">Portfolio</a>
+   <a href="pricing.html">Pricing</a>
+   <a class="nav-cta" href="contact.html">Let's Talk <span class="arrow">↗</span></a>
+  </nav>
+ </div>
+</header>
+
+<main id="home">
+<section class="hero">
+ <div class="container hero-grid">
+  <div class="hero-copy">
+   <div class="hero-badge"><i class="live-dot"></i> Digital Advertising & Creative Agency</div>
+   <h1>Make your ads<br><span class="blue">work harder.</span><br><span class="outline">Grow smarter.</span></h1>
+   <p class="hero-desc">We help businesses reach the right people with thoughtful ad campaigns, strong creative and digital experiences built to turn attention into action.</p>
+   <div class="hero-actions">
+    <a class="btn btn-primary" href="#services">Explore Our Services <span class="arrow">↗</span></a>
+    <a class="btn btn-light" href="contact.html">Start a Project <span class="arrow">⟶</span></a>
+   </div>
+   <div class="platforms">
+    <div class="platform"><b>G</b> Google Ads</div><i class="platform-sep"></i>
+    <div class="platform"><b>∞</b> Meta Ads</div><i class="platform-sep"></i>
+    <div class="platform"><b>▶</b> YouTube Ads</div>
+   </div>
+  </div>
+
+  <div class="campaign-scene" aria-label="Illustration of an advertising campaign performance dashboard">
+   <div class="scene-glow"></div>
+   <div class="ad-panel">
+    <div class="panel-top"><div class="panel-dots"><i></i><i></i><i></i></div><div class="panel-name">SSA / CAMPAIGN OVERVIEW</div><div class="panel-status">● CAMPAIGN ACTIVE</div></div>
+    <div class="panel-body">
+     <div class="panel-label">Performance at a glance</div>
+     <div class="panel-title">Your next customer<br>is <span>one click away.</span></div>
+     <div class="metric-row">
+      <div class="metric"><small>Reach</small><strong>24.8K</strong><em>Audience</em></div>
+      <div class="metric"><small>Clicks</small><strong>1,284</strong><em>Engagement</em></div>
+      <div class="metric"><small>Leads</small><strong>186</strong><em>Enquiries</em></div>
+     </div>
+     <div class="chart-wrap">
+      <div class="chart-label">Campaign activity · illustrative dashboard</div>
+      <svg class="chart" viewBox="0 0 470 115" preserveAspectRatio="none" aria-hidden="true">
+       <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2457e6" stop-opacity=".22"/><stop offset="1" stop-color="#2457e6" stop-opacity="0"/></linearGradient></defs>
+       <g class="chart-grid"><line x1="0" y1="20" x2="470" y2="20"/><line x1="0" y1="48" x2="470" y2="48"/><line x1="0" y1="76" x2="470" y2="76"/></g>
+       <path class="chart-area" d="M0 88 L45 76 L90 80 L135 52 L180 61 L225 43 L270 57 L315 28 L360 40 L405 13 L470 20 L470 115 L0 115Z"/>
+       <path class="chart-line" d="M0 88 L45 76 L90 80 L135 52 L180 61 L225 43 L270 57 L315 28 L360 40 L405 13 L470 20"/>
+       <circle class="chart-point" cx="405" cy="13" r="5"/>
+      </svg>
+     </div>
+    </div>
+   </div>
+   <div class="floating-result"><small>CAMPAIGN INSIGHT</small><strong>Right audience.</strong><br><span>Better conversations ↗</span></div>
+   <div class="scene-note">STRATEGY <b>+</b> CREATIVE <b>+</b> PERFORMANCE</div>
+  </div>
+ </div>
+</section>
+
+<div class="ticker"><div class="ticker-track">
+ <span>GOOGLE ADS</span><i>✳</i><span>META ADS</span><i>✳</i><span>CREATIVE DESIGN</span><i>✳</i><span>VIDEO EDITING</span><i>✳</i><span>WEBSITE DEVELOPMENT</span><i>✳</i><span>THUMBNAIL DESIGN</span><i>✳</i>
+ <span>GOOGLE ADS</span><i>✳</i><span>META ADS</span><i>✳</i><span>CREATIVE DESIGN</span><i>✳</i><span>VIDEO EDITING</span><i>✳</i><span>WEBSITE DEVELOPMENT</span><i>✳</i><span>THUMBNAIL DESIGN</span><i>✳</i>
+</div></div>
+
+<section class="services" id="services">
+ <div class="container">
+  <div class="section-head reveal">
+   <div><div class="kicker">What we do</div><h2>Six services.<br><em>One focused team.</em></h2></div>
+   <p>From getting your business noticed to giving people a reason to choose you — practical digital services, working together.</p>
+  </div>
+  <div class="service-grid">
+   <article class="service-card reveal" style="--accent:#2457e6;--icon-bg:#eaf0ff">
+    <div class="service-top"><div class="service-icon">↗</div><span class="service-no">01 / 06</span></div>
+    <h3>Digital Ads Management</h3><p>Plan and manage targeted Google and Meta ad campaigns to bring the right audience to your business.</p>
+    <div class="service-foot"><small>Reach · Leads · Sales</small><a class="round-arrow" href="page1.html" aria-label="Explore digital ads">↗</a></div>
+   </article>
+   <article class="service-card reveal" style="--accent:#8b5cf6;--icon-bg:#f1ebff">
+    <div class="service-top"><div class="service-icon">✳</div><span class="service-no">02 / 06</span></div>
+    <h3>Graphic Designing</h3><p>Scroll-stopping posts, banners and marketing visuals that communicate your message clearly.</p>
+    <div class="service-foot"><small>Visual communication</small><a class="round-arrow" href="page1.html" aria-label="Explore graphic design">↗</a></div>
+   </article>
+   <article class="service-card reveal" style="--accent:#ed6b91;--icon-bg:#fff0f5">
+    <div class="service-top"><div class="service-icon">◈</div><span class="service-no">03 / 06</span></div>
+    <h3>Branding & Ad Creatives</h3><p>Consistent brand identity and persuasive ad creatives designed to make your business memorable.</p>
+    <div class="service-foot"><small>Identity · Campaigns</small><a class="round-arrow" href="page1.html" aria-label="Explore branding">↗</a></div>
+   </article>
+   <article class="service-card reveal" style="--accent:#159b87;--icon-bg:#e8f8f4">
+    <div class="service-top"><div class="service-icon">⌘</div><span class="service-no">04 / 06</span></div>
+    <h3>Website Development</h3><p>Responsive, easy-to-use websites that build trust and turn visitors into enquiries.</p>
+    <div class="service-foot"><small>Design · Development</small><a class="round-arrow" href="page1.html" aria-label="Explore website development">↗</a></div>
+   </article>
+   <article class="service-card reveal" style="--accent:#e28b2d;--icon-bg:#fff4e6">
+    <div class="service-top"><div class="service-icon">▶</div><span class="service-no">05 / 06</span></div>
+    <h3>Video Editing</h3><p>Clean, engaging short-form and promotional videos made to hold attention and tell your story.</p>
+    <div class="service-foot"><small>Reels · Promo videos</small><a class="round-arrow" href="page1.html" aria-label="Explore video editing">↗</a></div>
+   </article>
+   <article class="service-card reveal" style="--accent:#3977d5;--icon-bg:#edf4ff">
+    <div class="service-top"><div class="service-icon">▧</div><span class="service-no">06 / 06</span></div>
+    <h3>Thumbnail Editing</h3><p>Clear, compelling thumbnails that give your videos a stronger first impression and more clicks.</p>
+    <div class="service-foot"><small>Video covers · Click appeal</small><a class="round-arrow" href="page1.html" aria-label="Explore thumbnail editing">↗</a></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="focus">
+ <div class="container focus-grid">
+  <div class="reveal"><div class="kicker">Our approach</div><h2>Good ads need<br><span>more than a budget.</span></h2><p>We bring the message, the creative and the campaign together — so your marketing feels consistent from the first impression to the enquiry.</p></div>
+  <div class="focus-list reveal">
+   <div class="focus-item"><div class="focus-check">✓</div><div><strong>Audience-first planning</strong><small>Put your offer in front of relevant people.</small></div></div>
+   <div class="focus-item"><div class="focus-check">✓</div><div><strong>Creative that fits your brand</strong><small>Clear visuals and messaging, not clutter.</small></div></div>
+   <div class="focus-item"><div class="focus-check">✓</div><div><strong>Campaign optimisation</strong><small>Review performance and improve what matters.</small></div></div>
+   <div class="focus-item"><div class="focus-check">✓</div><div><strong>Transparent communication</strong><small>Know what is being worked on and why.</small></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="work" id="work">
+ <div class="container">
+  <div class="section-head reveal">
+   <div><div class="kicker">Selected capabilities</div><h2>Creative made<br><em>for the real world.</em></h2></div>
+   <p>A quick look at the kind of digital work that helps a brand show up with confidence.</p>
+  </div>
+  <div class="work-grid">
+   <a href="page2.html" class="work-card reveal"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=85" alt="Digital advertising analytics on a laptop"><div class="work-caption"><small>Performance marketing</small><h3>Campaigns with a clear purpose</h3></div></a>
+   <a href="page2.html" class="work-card reveal"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=85" alt="Graphic design work on a desk"><div class="work-caption"><small>Graphic design</small><h3>Visuals that speak</h3></div></a>
+   <a href="page2.html" class="work-card reveal"><img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=800&q=85" alt="Website design and development workspace"><div class="work-caption"><small>Web experience</small><h3>Built to be useful</h3></div></a>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="container about-grid">
+  <div class="about-photo reveal"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Creative team discussing a marketing project"><div class="photo-label">SMART SHIFT AGENCY <span>·</span> DIGITAL PARTNER</div></div>
+  <div class="about-copy reveal">
+   <div class="kicker">A little about SSA</div><h2>Small details.<br><span>Meaningful impact.</span></h2>
+   <p>Smart Shift Agency brings advertising and creative services under one roof. We focus on understanding your business first, then creating digital work that supports your goals — without making things complicated.</p>
+   <div class="about-points">
+    <div class="about-point"><b>✓</b> Clear communication</div>
+    <div class="about-point"><b>✓</b> Thoughtful execution</div>
+    <div class="about-point"><b>✓</b> Brand-led creativity</div>
+    <div class="about-point"><b>✓</b> Growth-minded work</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="cta-wrap">
+ <div class="container">
+  <div class="cta reveal">
+   <div class="cta-copy"><div class="kicker">Have a project in mind?</div><h2>Let's make your next<br>move a smart one.</h2><p>Tell us what you're building. We'll help you figure out the next step.</p></div>
+   <a class="btn" href="contact.html">Let's Talk <span class="arrow">↗</span></a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-top">
+   <a href="#home" class="footer-brand">SSA<span>.</span></a>
+   <p class="footer-tag">Smart Shift Agency — thoughtful advertising, creative design and digital experiences for growing businesses.</p>
+   <div class="footer-social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="YouTube">▶</a></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year"></span> Smart Shift Agency. All rights reserved.</span><span>Designed & developed by <strong>SSA.</strong></span></div>
+ </div>
+</footer>
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+const preloader=document.getElementById('preloader');
+window.addEventListener('load',()=>setTimeout(()=>preloader.classList.add('done'),350));
+setTimeout(()=>preloader.classList.add('done'),2200);
+
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{
+ const open=navLinks.classList.toggle('open');
+ menuToggle.setAttribute('aria-expanded',String(open));
+ menuToggle.textContent=open?'×':'☰';
+});
+navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+ navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';
+}));
+
+const revealObserver=new IntersectionObserver((entries)=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+const progress=document.getElementById('progressLine');
+const toTop=document.getElementById('toTop');
+function onScroll(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+ toTop.classList.toggle('show',window.scrollY>500);
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
